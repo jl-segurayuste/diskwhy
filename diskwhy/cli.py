@@ -4,6 +4,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from diskwhy import __version__
 from diskwhy.plugin import SEVERITIES
 from diskwhy.report import build_report, write_json
 from diskwhy.runner import discover_checks, run_checks
@@ -47,6 +48,7 @@ def _cmd_list_checks(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="diskwhy")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_scan = sub.add_parser("scan", help="Analiza una carpeta en busca de espacio recuperable")
