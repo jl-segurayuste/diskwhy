@@ -1,5 +1,6 @@
 # diskwhy
 
+[![PyPI](https://img.shields.io/pypi/v/diskwhy.svg)](https://pypi.org/project/diskwhy/)
 [![CI](https://github.com/jl-segurayuste/diskwhy/actions/workflows/ci.yml/badge.svg)](https://github.com/jl-segurayuste/diskwhy/actions/workflows/ci.yml)
 [![Python 3.11–3.15](https://img.shields.io/badge/python-3.11%20%E2%80%93%203.15-blue.svg)](https://github.com/jl-segurayuste/diskwhy/blob/main/pyproject.toml)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green.svg)](https://github.com/jl-segurayuste/diskwhy/blob/main/LICENSE)
@@ -47,7 +48,9 @@ entre proyectos" — sin borrar nada por su cuenta, solo diagnostica.
 Todavía no está en PyPI:
 
 ```bash
-pip install git+https://github.com/jl-segurayuste/diskwhy.git
+pipx install diskwhy    # recomendado para herramientas de línea de comandos
+# o bien
+pip install diskwhy
 ```
 
 ## Uso
