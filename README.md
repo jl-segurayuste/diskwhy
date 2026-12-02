@@ -1,5 +1,9 @@
 # diskwhy
 
+[![CI](https://github.com/jl-segurayuste/diskwhy/actions/workflows/ci.yml/badge.svg)](https://github.com/jl-segurayuste/diskwhy/actions/workflows/ci.yml)
+[![Python 3.11–3.15](https://img.shields.io/badge/python-3.11%20%E2%80%93%203.15-blue.svg)](https://github.com/jl-segurayuste/diskwhy/blob/main/pyproject.toml)
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green.svg)](https://github.com/jl-segurayuste/diskwhy/blob/main/LICENSE)
+
 Un `du` que explica *por qué* una carpeta pesa tanto y qué es seguro borrar —
 en vez de solo mostrarte números y dejarte adivinar.
 
@@ -26,7 +30,7 @@ Total: 6 hallazgo(s).
 
 ## Así se ve
 
-![Salida de diskwhy sobre un proyecto de ejemplo](docs/img/demo.svg)
+![Salida de diskwhy sobre un proyecto de ejemplo](https://raw.githubusercontent.com/jl-segurayuste/diskwhy/main/docs/img/demo.svg)
 
 <sub>Ejecución real sobre una carpeta de proyectos con `node_modules`, entornos virtuales (uno huérfano) y lockfiles duplicados (todos los datos son ficticios).</sub>
 
