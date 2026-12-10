@@ -32,7 +32,7 @@ dev = ["pytest>=7.4", "pytest-cov>=5", "mypy==2.4.1", "ruff==0.17.6"]
 Homepage = "https://github.com/jl-segurayuste/diskwhy"
 Source = "https://github.com/jl-segurayuste/diskwhy"
 Issues = "https://github.com/jl-segurayuste/diskwhy/issues"
-Changelog = "https://github.com/jl-segurayuste/diskwhy/releases"
+Changelog = "https://github.com/jl-segurayuste/diskwhy/blob/main/CHANGELOG.md"
 
 [project.scripts]
 diskwhy = "diskwhy.cli:main"
