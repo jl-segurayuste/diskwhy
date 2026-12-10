@@ -46,3 +46,16 @@ def test_check_que_revienta_sale_2(tmp_path, monkeypatch, capsys):
     ])
     assert cli.main(["scan", str(tmp_path)]) == 2
     assert "roto" in capsys.readouterr().err
+
+
+def test_scan_ruta_inexistente_sale_2(tmp_path, capsys):
+    ruta = tmp_path / "no-existe"
+    assert main(["scan", str(ruta)]) == 2
+    assert "no existe" in capsys.readouterr().err
+
+
+def test_scan_con_un_fichero_sale_2(tmp_path, capsys):
+    fichero = tmp_path / "fichero.txt"
+    fichero.write_text("x")
+    assert main(["scan", str(fichero)]) == 2
+    assert "no es un directorio" in capsys.readouterr().err

@@ -12,8 +12,22 @@ from diskwhy.runner import discover_checks, run_checks
 _SEVERITY_ORDER = {sev: idx for idx, sev in enumerate(SEVERITIES)}
 
 
+def _repo_dir(raw: str) -> Path | None:
+    """Ruta del argumento si es un directorio; si no, avisa por stderr y devuelve None."""
+    path = Path(raw).resolve()
+    if not path.exists():
+        print(f"error: {path} no existe", file=sys.stderr)
+        return None
+    if not path.is_dir():
+        print(f"error: {path} no es un directorio", file=sys.stderr)
+        return None
+    return path
+
+
 def _cmd_scan(args: argparse.Namespace) -> int:
-    root = Path(args.path).resolve()
+    root = _repo_dir(args.path)
+    if root is None:
+        return 2
     only = set(args.only) if args.only else None
     skip = set(args.skip) if args.skip else None
 

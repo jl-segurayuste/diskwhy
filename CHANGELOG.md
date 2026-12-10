@@ -5,7 +5,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 release en GitHub; desde la 0.1.7, también su paquete en PyPI. Las versiones anteriores a la
 0.1.5 no tienen etiqueta: se publicaron solo en la rama principal.
 
-## [Sin publicar]
+## [0.1.8] — 2026-12-10
+
+### Corregido
+- `scan` sale con código 2 y un mensaje claro por stderr si la ruta no existe o no es un
+  directorio. Antes terminaba con código 0 y «0 hallazgos», así que un error al escribir la ruta
+  pasaba en verde en un CI.
 
 ### Interno
 - CI: comprobación de tipos con mypy y cobertura mínima en todos los jobs de tests.
@@ -67,7 +72,7 @@ release en GitHub; desde la 0.1.7, también su paquete en PyPI. Las versiones an
   duplicados entre proyectos y espacio reclamable de Docker). Solo lectura: nunca borra nada ni
   ejecuta `docker system prune`.
 
-[Sin publicar]: https://github.com/jl-segurayuste/diskwhy/compare/v0.1.7...HEAD
+[0.1.8]: https://github.com/jl-segurayuste/diskwhy/releases/tag/v0.1.8
 [0.1.7]: https://github.com/jl-segurayuste/diskwhy/releases/tag/v0.1.7
 [0.1.6]: https://github.com/jl-segurayuste/diskwhy/releases/tag/v0.1.6
 [0.1.5]: https://github.com/jl-segurayuste/diskwhy/releases/tag/v0.1.5
