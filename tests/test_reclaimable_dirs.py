@@ -57,3 +57,16 @@ def test_build_con_codigo_versionado_no_es_regenerable(tree):
 def test_build_sin_versionar_si_es_regenerable(tree):
     make_dir_with_size(tree / "p" / "build", 100)
     assert [f.title.split()[0] for f in ReclaimableDirsCheck().run(tree).findings] == ["build"]
+
+
+def test_no_ejecuta_el_fsmonitor_del_repo_analizado(tmp_path):
+    import subprocess
+
+    repo = tmp_path / "r"
+    (repo / "build").mkdir(parents=True)
+    (repo / "build" / "x").write_text("x")
+    for args in (["init", "-q"], ["add", "-A"],
+                 ["config", "core.fsmonitor", f"touch {tmp_path}/ejecutado; false"]):
+        subprocess.run(["git", *args], cwd=repo, check=True)
+    assert ReclaimableDirsCheck().run(repo).findings == []
+    assert not (tmp_path / "ejecutado").exists()

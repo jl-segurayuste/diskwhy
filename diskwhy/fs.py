@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import argparse
 import os
+import re
 import stat
 from pathlib import Path
 
@@ -30,6 +32,14 @@ def dir_size(path: Path) -> int:
             blocks = getattr(st, "st_blocks", None)  # no existe en Windows
             total += blocks * 512 if blocks is not None else st.st_size
     return total
+
+
+def parse_size(text: str) -> int:
+    """«100MB», «1.5G», «500k» o bytes sin unidad."""
+    match = re.fullmatch(r"(\d+(?:[.,]\d+)?)\s*([kmgt]?)i?b?", text.strip(), re.IGNORECASE)
+    if match is None:
+        raise argparse.ArgumentTypeError(f"tamaño no válido: {text!r} (ejemplos: 100MB, 1.5G)")
+    return int(float(match[1].replace(",", ".")) * 1024 ** " kmgt".index(match[2].lower() or " "))
 
 
 def human_size(num_bytes: int) -> str:

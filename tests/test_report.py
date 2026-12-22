@@ -53,3 +53,9 @@ def test_to_json_valido():
     report = build_report("/repo", results)
     out = write_json(report)
     assert '"check_name": "x"' in out
+
+
+def test_una_carpeta_en_dos_checks_cuenta_una_vez():
+    f = Finding(severity="info", title="t", path="/x/.venv", size_bytes=10)
+    results = [CheckResult(check_name=n, summary="ok", findings=[f]) for n in ("a", "b")]
+    assert build_report(".", results).total_reclaimable_bytes() == 10

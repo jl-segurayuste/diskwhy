@@ -59,3 +59,28 @@ def test_scan_con_un_fichero_sale_2(tmp_path, capsys):
     fichero.write_text("x")
     assert main(["scan", str(fichero)]) == 2
     assert "no es un directorio" in capsys.readouterr().err
+
+
+def test_min_size_y_check_desconocido(tmp_path, capsys):
+    from diskwhy.cli import main
+
+    for name, size in (("node_modules", 300_000), ("__pycache__", 10)):
+        (tmp_path / name).mkdir()
+        (tmp_path / name / "f").write_bytes(b"x" * size)
+    assert main(["scan", str(tmp_path), "--only", "reclaimable_dirs", "--min-size", "100KB"]) == 0
+    out = capsys.readouterr().out
+    assert "node_modules" in out and "__pycache__" not in out and "Recuperable:" in out
+    assert main(["scan", str(tmp_path), "--only", "nada"]) == 2
+
+
+def test_parse_size():
+    import argparse
+
+    import pytest
+
+    from diskwhy.fs import parse_size
+
+    assert [parse_size(t) for t in ("10", "1k", "1.5G", "2 MiB")] == [10, 1024, 1610612736, 2097152]
+    for bad in ("", "x", "-1", "1XB"):
+        with pytest.raises(argparse.ArgumentTypeError):
+            parse_size(bad)

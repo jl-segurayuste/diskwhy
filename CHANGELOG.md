@@ -5,6 +5,22 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 release en GitHub; desde la 0.1.7, también su paquete en PyPI. Las versiones anteriores a la
 0.1.5 no tienen etiqueta: se publicaron solo en la rama principal.
 
+## [Sin publicar]
+
+### Seguridad
+- Analizar una carpeta ajena con un repo de git podía ejecutar un programa elegido en su
+  `.git/config` (`core.fsmonitor`). Ahora se anula.
+- Los nombres y textos de ficheros ajenos se escapan al mostrarlos: podían llevar secuencias que
+  borran líneas de la terminal y esconder un hallazgo.
+
+### Añadido
+- `--min-size` (p. ej. `--min-size 100MB`) oculta las carpetas pequeñas.
+- El informe termina con el espacio recuperable total.
+
+### Corregido
+- `--only`/`--skip` con un check que no existe sale con código 2 en vez de «0 hallazgos».
+- Un entorno virtual huérfano contaba dos veces en el total.
+
 ## [0.1.8] — 2026-12-10
 
 ### Corregido

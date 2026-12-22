@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 from diskwhy import __version__
+from diskwhy.fs import parse_size
 from diskwhy.plugin import SEVERITIES
 from diskwhy.report import build_report, write_json
 from diskwhy.runner import discover_checks, run_checks
@@ -31,7 +32,16 @@ def _cmd_scan(args: argparse.Namespace) -> int:
     only = set(args.only) if args.only else None
     skip = set(args.skip) if args.skip else None
 
+    unknown = ((only or set()) | (skip or set())) - set(discover_checks())
+    if unknown:
+        print(f"error: check(s) desconocido(s): {', '.join(sorted(unknown))} "
+              "(ver `diskwhy list-checks`)", file=sys.stderr)
+        return 2
+
     results = run_checks(root, only=only, skip=skip)
+    if args.min_size:
+        for r in results:
+            r.findings = [f for f in r.findings if f.size_bytes is None or f.size_bytes >= args.min_size]
     report = build_report(root, results)
 
     if args.json:
@@ -70,6 +80,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_scan.add_argument("--only", action="append", help="Ejecutar solo este check (repetible)")
     p_scan.add_argument("--skip", action="append", help="Saltar este check (repetible)")
     p_scan.add_argument("--json", action="store_true")
+    p_scan.add_argument("--min-size", type=parse_size, default=0, metavar="TAMAÑO",
+                        help="Ocultar las carpetas más pequeñas (p. ej. 100MB, 1.5G)")
     p_scan.add_argument("--fail-on", choices=SEVERITIES, default=None)
     p_scan.set_defaults(func=_cmd_scan)
 

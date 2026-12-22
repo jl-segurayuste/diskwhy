@@ -13,11 +13,14 @@ def _has_tracked_files(path: Path) -> bool:
     """True si git tiene ficheros versionados dentro: entonces es código, no algo regenerable."""
     try:
         out = subprocess.run(
-            ["git", "-c", "core.quotePath=false", "ls-files", "--", "."], cwd=path, capture_output=True, text=True, timeout=30, check=False
+            # core.fsmonitor es un programa que elige el .git/config de la carpeta analizada: sin
+            # anularlo, mirar un repo ajeno descargado ejecutaba su código
+            ["git", "-c", "core.fsmonitor=false", "ls-files", "-z", "--", "."],
+            cwd=path, capture_output=True, timeout=30, check=False,
         )
     except (OSError, subprocess.TimeoutExpired):
         return False
-    return out.returncode == 0 and bool(out.stdout.strip())
+    return out.returncode == 0 and bool(out.stdout)
 
 
 def _find_junk_dirs(root: Path):

@@ -5,7 +5,9 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
+from diskwhy.fs import human_size
 from diskwhy.plugin import SEVERITIES, CheckResult, Finding
+from diskwhy.terminal import printable
 
 _SEVERITY_ORDER = {sev: idx for idx, sev in enumerate(SEVERITIES)}
 
@@ -24,7 +26,10 @@ class Report(BaseModel):
         return max(sevs, key=lambda s: _SEVERITY_ORDER[s])
 
     def total_reclaimable_bytes(self) -> int:
-        return sum(f.size_bytes or 0 for _, f in self.all_findings())
+        # Por ruta: un venv huérfano sale en dos checks y contaba doble
+        findings = [f for _, f in self.all_findings()]
+        by_path = {f.path: f.size_bytes or 0 for f in findings if f.path}
+        return sum(by_path.values()) + sum(f.size_bytes or 0 for f in findings if not f.path)
 
     def to_json(self) -> str:
         return self.model_dump_json(indent=2)
@@ -47,8 +52,9 @@ class Report(BaseModel):
             lines.append("")
 
         total = len(self.all_findings())
-        lines.append(f"Total: {total} hallazgo(s).")
-        return "\n".join(lines)
+        size = self.total_reclaimable_bytes()
+        lines.append(f"Total: {total} hallazgo(s)." + (f" Recuperable: {human_size(size)}." if size else ""))
+        return "\n".join(printable(line) for line in lines)
 
 
 def build_report(root: Path, results: list[CheckResult]) -> Report:
