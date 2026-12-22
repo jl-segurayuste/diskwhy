@@ -5,7 +5,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 release en GitHub; desde la 0.1.7, también su paquete en PyPI. Las versiones anteriores a la
 0.1.5 no tienen etiqueta: se publicaron solo en la rama principal.
 
-## [Sin publicar]
+## [0.2.0] — 2026-12-22
 
 ### Seguridad
 - Analizar una carpeta ajena con un repo de git podía ejecutar un programa elegido en su
@@ -88,6 +88,7 @@ release en GitHub; desde la 0.1.7, también su paquete en PyPI. Las versiones an
   duplicados entre proyectos y espacio reclamable de Docker). Solo lectura: nunca borra nada ni
   ejecuta `docker system prune`.
 
+[0.2.0]: https://github.com/jl-segurayuste/diskwhy/releases/tag/v0.2.0
 [0.1.8]: https://github.com/jl-segurayuste/diskwhy/releases/tag/v0.1.8
 [0.1.7]: https://github.com/jl-segurayuste/diskwhy/releases/tag/v0.1.7
 [0.1.6]: https://github.com/jl-segurayuste/diskwhy/releases/tag/v0.1.6
